@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timezone
 
 import requests
@@ -91,49 +92,83 @@ def gaga():
     return rows
 
 
+def retry(fn, n=3):
+    for i in range(n):
+        try:
+            v = fn()
+            if v:
+                return v
+        except Exception as e:  # noqa: BLE001
+            print(f"  pokušaj {i + 1}: {e}")
+        time.sleep(4)
+    return None
+
+
 def golden_space():
-    html = get("https://golden-space.rs/investiciono-zlato/").text
-    soup = BeautifulSoup(html, "html.parser")
-    cards = {}
-    for a in soup.select("article.card[data-id]"):
-        h = a.find("h2")
-        cards[a["data-id"]] = dict(
-            name=" ".join(h.get_text().split()) if h else a["data-id"],
-            g=float(a.get("data-g", "nan")), kind=a.get("data-c"),
-            of=float(a.get("data-of", "nan")), s=int(a.get("data-s", 0) or 0))
-    # Svježa cijena iz WooCommerce Store API (HTML može biti iz keša)
-    live = {}
-    try:
-        j = get("https://golden-space.rs/wp-json/wc/store/v1/products",
-                params={"include": ",".join(cards), "per_page": 100}).json()
-        for p in j:
-            pr = p.get("prices") or {}
-            live[str(p["id"])] = (int(pr["price"]) / 10 ** int(pr.get("currency_minor_unit", 0)),
-                                  1 if p.get("is_in_stock", True) else 0)
-    except Exception as e:  # noqa: BLE001
-        print("golden-space store api:", e)
+    # Konfiguracija kartica (grami, faktor otkupa) iz HTML-a
+    def cards_from_html():
+        html = get("https://golden-space.rs/investiciono-zlato/").text
+        soup = BeautifulSoup(html, "html.parser")
+        cards = {}
+        for a in soup.select("article.card[data-id]"):
+            h = a.find("h2")
+            cards[a["data-id"]] = dict(
+                name=" ".join(h.get_text().split()) if h else a["data-id"],
+                g=float(a.get("data-g", "nan")), kind=a.get("data-c"),
+                of=float(a.get("data-of", "nan")), s=int(a.get("data-s", 0) or 0))
+        m = re.search(r'"kurs"\s*:\s*([\d.]+)', html)
+        return (cards, float(m.group(1)) if m else None) if cards else None
+
+    got = retry(cards_from_html) or ({}, None)
+    cards, kurs = got
+    # Svježe cijene iz WooCommerce Store API (HTML može biti iz keša)
+    def store():
+        params = {"per_page": 100}
+        if cards:
+            params["include"] = ",".join(cards)
+        else:
+            params["search"] = "Investiciono zlato"
+        return get("https://golden-space.rs/wp-json/wc/store/v1/products", params=params).json()
+    items = retry(store) or []
+    of_default = next((c["of"] for c in cards.values() if c["of"] == c["of"]), 0.95)
     rows = []
+    seen = set()
+    for p in items:
+        pid = str(p["id"])
+        pr = p.get("prices") or {}
+        if not pr.get("price"):
+            continue
+        sell = int(pr["price"]) / 10 ** int(pr.get("currency_minor_unit", 0))
+        c = cards.get(pid, {})
+        name = c.get("name") or " ".join(p.get("name", "").split())
+        if "zlat" not in name.lower():
+            continue
+        g = c.get("g") if c.get("g") == c.get("g") else None
+        cl = classify(name, grams=g, kind="coin" if c.get("kind") == "coin" else None)
+        if not cl or not sell:
+            continue
+        of = c.get("of", of_default)
+        rows.append(dict(shop="goldenspace", pid=pid, name=name, sell=round(sell),
+                         buy=round(sell * of) if of == of else None,
+                         in_stock=1 if p.get("is_in_stock", True) else 0, shop_upd="", **cl))
+        seen.add(pid)
+    # Ako API ne radi, koristi cijene iz HTML-a
     for pid, c in cards.items():
-        sell, stock = live.get(pid, (c["s"], 1))
-        if not sell:
+        if pid in seen or not c["s"]:
             continue
         cl = classify(c["name"], grams=c["g"], kind="coin" if c["kind"] == "coin" else "bar")
-        if not cl:
-            continue
-        buy = round(sell * c["of"]) if c["of"] == c["of"] else None
-        rows.append(dict(shop="goldenspace", pid=pid, name=c["name"], sell=round(sell), buy=buy,
-                         in_stock=stock, shop_upd="", **cl))
+        if cl:
+            rows.append(dict(shop="goldenspace", pid=pid, name=c["name"], sell=c["s"],
+                             buy=round(c["s"] * c["of"]) if c["of"] == c["of"] else None,
+                             in_stock=1, shop_upd="html", **cl))
     gs = {}
-    try:
-        gj = get("https://golden-space.rs/last_gold_price.json").json()
+    gj = retry(lambda: get("https://golden-space.rs/last_gold_price.json").json(), 2)
+    if gj:
         gs["gs_xau_eur"] = float(gj.get("xau_eur") or gj.get("xauPrice"))
         gs["gs_xau_usd"] = float(gj.get("xau_usd") or 0) or None
         gs["gs_eurusd"] = float(gj.get("eurusd") or 0) or None
-    except Exception as e:  # noqa: BLE001
-        print("golden-space spot:", e)
-    m = re.search(r'"kurs"\s*:\s*([\d.]+)', html)
-    if m:
-        gs["gs_kurs"] = float(m.group(1))
+    if kurs:
+        gs["gs_kurs"] = kurs
     return rows, gs
 
 
