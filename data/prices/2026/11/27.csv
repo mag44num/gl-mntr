@@ -105,3 +105,68 @@ ts,shop,pid,name,kind,cls,fine_g,sell,buy,in_stock,shop_upd
 2026-11-27T15:30Z,gaga,Bečka Filharmonija 1 oz,Bečka Filharmonija 1 oz,coin,coin-1oz,31.103477,408447,388762,1,
 2026-11-27T15:30Z,gaga,Argor Heraeus poluga 50 g,Argor Heraeus poluga 50 g,bar,bar-50g,50.0,648899,624949,0,
 2026-11-27T15:30Z,gaga,Argor Heraeus poluga 100 g,Argor Heraeus poluga 100 g,bar,bar-100g,100.0,1295272,1249898,1,
+2026-11-27T15:30Z,tavex,Austrijski zlatnik 1 dukat,Austrijski zlatnik 1 dukat,coin,coin-dukat1,3.442,48761,45296,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,Zlatna poluga 10g Valcambi,Zlatna poluga 10g Valcambi,bar,bar-10g,10.0,133469,127536,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,Zlatna poluga 20g Valcambi,Zlatna poluga 20g Valcambi,bar,bar-20g,20.0,265428,254317,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,Zlatna poluga 1g Tavex,Zlatna poluga 1g Tavex,bar,bar-1g,1.0,15680,14296,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,"0,25 grama zatna poluga Tavex","0,25 grama zatna poluga Tavex",bar,bar-0.25g,0.25,4108,3699,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,20 komada 1 gram zlatna poluga Tavex,20 komada 1 gram zlatna poluga Tavex,pack,pack-20x1g,20.0,297920,285920,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,"12 komada 2,5 grama zlatna poluga Valcambi Suisse","12 komada 2,5 grama zlatna poluga Valcambi Suisse",pack,pack-12x2.5g,30.0,431282,407824,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,Zlatna poluga 1kg Valcambi,Zlatna poluga 1kg Valcambi,bar,bar-1000g,1000.0,12920273,,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,100 grama zlatna poluga Valcambi Suisse,100 grama zlatna poluga Valcambi Suisse,bar,bar-100g,100.0,1307078,1264066,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,100 grama zlatna poluga PAMP Fortuna,100 grama zlatna poluga PAMP Fortuna,bar,bar-100g,100.0,1317113,1271591,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,100 grama zlatna poluga Argor-Heraeus,100 grama zlatna poluga Argor-Heraeus,bar,bar-100g,100.0,1307078,1264066,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,50 grama zlatna poluga Valcambi Suisse,50 grama zlatna poluga Valcambi Suisse,bar,bar-50g,50.0,656050,632662,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,50 grama zlatna poluga PAMP Fortuna,50 grama zlatna poluga PAMP Fortuna,bar,bar-50g,50.0,661067,636424,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,50 grama zlatna poluga Argor-Heraeus,50 grama zlatna poluga Argor-Heraeus,bar,bar-50g,50.0,656050,632662,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,1 oz (31.10g) zlatna poluga Valcambi Suisse,1 oz (31.10g) zlatna poluga Valcambi Suisse,bar,bar-1oz,31.103477,410449,397850,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,1 oz (31.10g) zlatna poluga Argor-Heraeus,1 oz (31.10g) zlatna poluga Argor-Heraeus,bar,bar-1oz,31.103477,410449,397850,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,1 oz (31.10g) zlatna poluga PAMP Fortuna,1 oz (31.10g) zlatna poluga PAMP Fortuna,bar,bar-1oz,31.103477,413570,400970,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,"1 oz (31.1g) zlatna kovanica Bečka Filharmonija, Austrija","1 oz (31.1g) zlatna kovanica Bečka Filharmonija, Austrija",coin,coin-1oz,31.103477,412400,400970,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,20 grama zlatna poluga PAMP Fortuna,20 grama zlatna poluga PAMP Fortuna,bar,bar-20g,20.0,267937,255821,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,20 grama zlatna poluga Argor-Heraeus,20 grama zlatna poluga Argor-Heraeus,bar,bar-20g,20.0,265428,254317,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,10 grama zlatna poluga Argor-Heraeus,10 grama zlatna poluga Argor-Heraeus,bar,bar-10g,10.0,133469,127536,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,Zlatna poluga 5g Valcambi,Zlatna poluga 5g Valcambi,bar,bar-5g,5.0,68488,65083,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,5 grama zlatna poluga PAMP Fortuna,5 grama zlatna poluga PAMP Fortuna,bar,bar-5g,5.0,69178,65459,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,5 grama zlatna poluga Argor-Heraeus,5 grama zlatna poluga Argor-Heraeus,bar,bar-5g,5.0,68488,65083,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,10 grama zlatna poluga PAMP Fortuna,10 grama zlatna poluga PAMP Fortuna,bar,bar-10g,10.0,134723,128289,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,Zlatna poluga 2.5g Valcambi,Zlatna poluga 2.5g Valcambi,bar,bar-2.5g,2.5,35940,32794,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,"2,5 grama zlatna poluga PAMP Fortuna","2,5 grama zlatna poluga PAMP Fortuna",bar,bar-2.5g,2.5,36379,33076,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,2 grama zlatna poluga Argor-Heraeus,2 grama zlatna poluga Argor-Heraeus,bar,bar-2g,2.0,28750,26234,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,1 gram zlatna poluga Valcambi Suisse,1 gram zlatna poluga Valcambi Suisse,bar,bar-1g,1.0,15680,13982,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,100 x 1 gram zlatna poluga Valcambi Suisse CombiBar,100 x 1 gram zlatna poluga Valcambi Suisse CombiBar,pack,pack-100x1g,100.0,1317117,1270341,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,50 x 1 gram zlatna poluga Valcambi Suisse CombiBar,50 x 1 gram zlatna poluga Valcambi Suisse CombiBar,pack,pack-50x1g,50.0,683647,639559,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,20 x 1 gram zlatna poluga Valcambi Suisse CombiBar,20 x 1 gram zlatna poluga Valcambi Suisse CombiBar,pack,pack-20x1g,20.0,274460,259583,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,4 dukata austrijska kovanica Franc Jozef (veliki dukat),4 dukata austrijska kovanica Franc Jozef (veliki dukat),coin,coin-dukat4,13.768,190694,179588,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,"1/2 oz zlatna kovanica Bečka Filharmonija, Austrija","1/2 oz zlatna kovanica Bečka Filharmonija, Austrija",coin,coin-1/2oz,15.551738,210492,201070,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,"1/4 oz Bečka Filharmonija, Austrija","1/4 oz Bečka Filharmonija, Austrija",coin,coin-1/4oz,7.775869,109733,103655,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,"1/25 oz Bečka Filharmonija, Austrija","1/25 oz Bečka Filharmonija, Austrija",coin,coin-1/25oz,1.244139,20600,18566,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,1/10 oz Bečka Filharmonija,1/10 oz Bečka Filharmonija,coin,coin-1/10oz,3.110348,44322,40760,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,1 oz zlatna kovanica Južnoafrički Krugerrand,1 oz zlatna kovanica Južnoafrički Krugerrand,coin,coin-1oz,31.103477,468193,382248,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,1 oz zlatna kovanica Australijski kengur,1 oz zlatna kovanica Australijski kengur,coin,coin-1oz,31.103477,468193,382248,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,1 oz zlatna kovanica Kanadski Javorov list,1 oz zlatna kovanica Kanadski Javorov list,coin,coin-1oz,31.103477,468193,382248,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,"20 franaka zlatni dukat Anđeo čuvar (Genius), Francuska","20 franaka zlatni dukat Anđeo čuvar (Genius), Francuska",coin,coin-20fr,5.806,76477,72086,1,pre 9 minuta
+2026-11-27T15:30Z,tavex,"20 franaka zlatna kovanica Marianne, Francuska","20 franaka zlatna kovanica Marianne, Francuska",coin,coin-20fr,5.806,75384,71358,1,pre 9 minuta
+2026-11-27T15:30Z,gaga,Franz Joseph dukat mali 3.49g,Franz Joseph dukat mali 3.49g,coin,coin-dukat1,3.442,46310,43221,1,
+2026-11-27T15:30Z,gaga,Franz Joseph dukat veliki 13.96g,Franz Joseph dukat veliki 13.96g,coin,coin-dukat4,13.768,182479,172885,1,
+2026-11-27T15:30Z,gaga,Argor Heraeus poluga 1 g,Argor Heraeus poluga 1 g,bar,bar-1g,1.0,15732,12511,1,
+2026-11-27T15:30Z,gaga,Argor Heraeus poluga 2 g,Argor Heraeus poluga 2 g,bar,bar-2g,2.0,29125,25021,1,
+2026-11-27T15:30Z,gaga,Argor Heraeus poluga 5 g,Argor Heraeus poluga 5 g,bar,bar-5g,5.0,68264,62553,1,
+2026-11-27T15:30Z,gaga,Argor Heraeus poluga 10 g,Argor Heraeus poluga 10 g,bar,bar-10g,10.0,132644,125107,1,
+2026-11-27T15:30Z,gaga,Argor Heraeus poluga 20 g,Argor Heraeus poluga 20 g,bar,bar-20g,20.0,261866,250214,1,
+2026-11-27T15:30Z,gaga,Argor Heraeus poluga 1 unca,Argor Heraeus poluga 1 unca,bar,bar-1oz,31.103477,408352,389127,1,
+2026-11-27T15:30Z,gaga,Bečka Filharmonija 1 oz,Bečka Filharmonija 1 oz,coin,coin-1oz,31.103477,408303,389127,1,
+2026-11-27T15:30Z,gaga,Argor Heraeus poluga 50 g,Argor Heraeus poluga 50 g,bar,bar-50g,50.0,648670,625535,0,
+2026-11-27T15:30Z,gaga,Argor Heraeus poluga 100 g,Argor Heraeus poluga 100 g,bar,bar-100g,100.0,1294814,1251070,1,
+2026-11-27T15:30Z,goldenspace,5707,Investiciono zlato 1000 g,bar,bar-1000g,1000.0,12949118,12301662,1,
+2026-11-27T15:30Z,goldenspace,5706,Investiciono zlato 500 g,bar,bar-500g,500.0,6477588,6153709,1,
+2026-11-27T15:30Z,goldenspace,5705,Investiciono zlato 250 g,bar,bar-250g,250.0,3238794,3076854,1,
+2026-11-27T15:30Z,goldenspace,5704,Investiciono zlato 100 g,bar,bar-100g,100.0,1307851,1242458,1,
+2026-11-27T15:30Z,goldenspace,5703,Investiciono zlato 50 g,bar,bar-50g,50.0,660954,627906,1,
+2026-11-27T15:30Z,goldenspace,5702,"Investiciono zlato 1 oz (31,1 g)",bar,bar-1oz,31.103477,413341,392674,1,
+2026-11-27T15:30Z,goldenspace,5701,Investiciono zlato 20 g,bar,bar-20g,20.0,267087,253733,1,
+2026-11-27T15:30Z,goldenspace,5700,Investiciono zlato 10 g,bar,bar-10g,10.0,135086,128332,1,
+2026-11-27T15:30Z,goldenspace,5699,Investiciono zlato 5 g,bar,bar-5g,5.0,69631,66149,1,
+2026-11-27T15:30Z,goldenspace,5698,"Investiciono zlato 2,5 g",bar,bar-2.5g,2.5,37272,35408,1,
+2026-11-27T15:30Z,goldenspace,5697,Investiciono zlato 1 g,bar,bar-1g,1.0,15453,14680,1,
+2026-11-27T15:30Z,goldenspace,5696,"Investiciono zlato 0,5 g",bar,bar-0.5g,0.5,7921,7525,0,
