@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zlato – domaće prodavnice vs spot</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<style>
+:root{--bg:#faf8f3;--card:#fff;--ink:#1d1b16;--mut:#6f6a5e;--line:#e6e1d4;--gold:#b8892b;--best:#e7f4e4;--bestink:#22662a;
+  --tavex:#2f6db5;--gaga:#c0442f;--goldenspace:#b8892b;--spot:#444}
+@media (prefers-color-scheme:dark){:root{--bg:#17160f;--card:#211f17;--ink:#eee9dc;--mut:#a49d8b;--line:#38352a;--best:#1f3a20;--bestink:#9fdc9f;--spot:#bbb}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:20px 24px 8px;max-width:1200px;margin:auto}h1{margin:0 0 4px;font-size:22px}h2{font-size:17px;margin:0 0 12px}
+.mut{color:var(--mut)}.wrap{max-width:1200px;margin:auto;padding:0 24px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.kpis{display:flex;gap:28px;flex-wrap:wrap}.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.kpi span{color:var(--mut);font-size:13px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{font-size:12px;color:var(--mut);font-weight:600}
+td.best{background:var(--best);color:var(--bestink);font-weight:600}.sm{font-size:12px;color:var(--mut)}
+.scroll{overflow-x:auto}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}select,button{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button.on{background:var(--ink);color:var(--card)}.note{font-size:13px;color:var(--mut);margin-top:8px}
+.oos{opacity:.55}.tag{font-size:11px;padding:1px 6px;border-radius:9px;border:1px solid var(--line);color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Investiciono zlato: domaće prodavnice i spot</h1>
+  <div class="mut" id="meta">Učitavanje…</div>
+</header>
+<div class="wrap">
+  <div class="card"><div class="kpis" id="kpis"></div></div>
+
+  <div class="card">
+    <h2>Gdje se sada najviše isplati kupiti</h2>
+    <div class="controls">
+      <span class="sm">Prikaži:</span>
+      <button data-v="price" class="on">Cijena</button><button data-v="per_g">Po gramu</button><button data-v="prem">Premija nad spotom</button>
+      <label class="sm"><input type="checkbox" id="onlyCommon" checked> samo proizvodi koje imaju bar 2 prodavnice</label>
+    </div>
+    <div class="scroll"><table id="tbl"></table></div>
+    <div class="note">Zeleno = najjeftinija prodaja za tu veličinu. „Najbolji otkup“ = gdje bi danas dobio najviše kad prodaješ.
+      „Kupi pa prodaj“ = koliko % gubiš ako kupiš na najjeftinijem mjestu i odmah prodaš na mjestu sa najboljim otkupom.
+      Kod više brendova iste težine (npr. Valcambi, Argor, PAMP) uzima se najjeftiniji.</div>
+  </div>
+
+  <div class="card">
+    <h2>Premija nad spotom kroz vrijeme</h2>
+    <div class="controls">
+      <select id="cls"></select>
+      <button data-r="1">1 dan</button><button data-r="7" class="on">7 dana</button><button data-r="30">30 dana</button><button data-r="0">Sve</button>
+      <button id="mode">Prikaži RSD/g</button>
+    </div>
+    <div style="height:380px"><canvas id="chart"></canvas></div>
+    <div class="note">Premija = prodajna cijena ÷ (spot u RSD po gramu × grami čistog zlata) − 1. Spot = XAU/USD ÷ EUR/USD × EUR/RSD (NBS srednji).</div>
+  </div>
+
+  <div class="card">
+    <h2>Formula po prodavnici (procjena iz podataka)</h2>
+    <div class="sm" id="anmeta"></div>
+    <div class="scroll"><table id="an"></table></div>
+    <div class="note" id="annote"></div>
+  </div>
+</div>
+<script>
+const SHOPS={tavex:'Tavex',gaga:'Gaga',goldenspace:'Golden Space'};
+const COL=s=>getComputedStyle(document.documentElement).getPropertyValue('--'+s).trim();
+const nf=(v,d=0)=>v==null?'–':new Intl.NumberFormat('sr-RS',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+const pc=(v,d=2)=>v==null?'–':nf(v*100,d)+'%';
+const tm=s=>new Date(s.replace('Z',':00Z')).toLocaleString('sr-RS',{timeZone:'Europe/Belgrade',dateStyle:'medium',timeStyle:'short'});
+let L,S,A,view='price',range=7,mode='prem',chart;
+const bust='?v='+Math.floor(Date.now()/60000);
+Promise.all(['latest','series','analysis'].map(n=>fetch('data/'+n+'.json'+bust).then(r=>r.ok?r.json():null))).then(([l,s,a])=>{
+  if(!l){document.getElementById('meta').textContent='Još nema podataka – sačekaj prvo pokretanje.';return}
+  L=l;S=s;A=a;renderTop();renderTable();initChart();renderAnalysis();
+});
+function renderTop(){
+  const sp=L.spot;
+  document.getElementById('meta').textContent='Zadnje mjerenje: '+tm(L.ts)+' · osvježava se svakih 15 minuta';
+  document.getElementById('kpis').innerHTML=[
+    ['Spot XAU/USD',nf(sp.xau_usd,2)+' $','po unci'],['Spot XAU/EUR',nf(sp.xau_eur,2)+' €','po unci'],
+    ['Spot RSD/g',nf(sp.rsd_g,0)+' RSD','gram čistog zlata'],['EUR/RSD',nf(sp.eurrsd,4),'NBS srednji'],['EUR/USD',nf(sp.eurusd,4),'']
+  ].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+}
+function renderTable(){
+  const only=document.getElementById('onlyCommon').checked;
+  let h='<tr><th>Proizvod</th>'+Object.values(SHOPS).map(s=>`<th>${s}</th>`).join('')+'<th>Najbolji otkup</th><th>Kupi pa prodaj</th></tr>';
+  for(const r of L.rows){
+    if(only&&r.n_shops<2)continue;
+    h+=`<tr><td>${r.label}<div class="sm">${nf(r.fine_g,2)} g čistog</div></td>`;
+    for(const s in SHOPS){
+      const x=r.shops[s];
+      if(!x){h+='<td class="mut">–</td>';continue}
+      const v=view==='price'?nf(x.sell)+' RSD':view==='per_g'?nf(x.sell/r.fine_g)+' RSD/g':pc(x.prem);
+      const sub=view==='prem'?'otkup '+pc(x.buy?x.buy/x.sell*(1+x.prem)-1:null):'premija '+pc(x.prem,1);
+      const title=(L.products[s+'|'+r.cls]||[]).join(', ');
+      h+=`<td class="${r.best===s?'best':''} ${x.in_stock?'':'oos'}" title="${title}">${v}<div class="sm">${sub}${x.in_stock?'':' · nema'}</div></td>`;
+    }
+    const bb=r.best_buy?r.shops[r.best_buy]:null;
+    h+=`<td>${bb?SHOPS[r.best_buy]+'<div class="sm">'+nf(bb.buy)+' RSD</div>':'–'}</td><td>${pc(r.round_trip,1)}</td></tr>`;
+  }
+  document.getElementById('tbl').innerHTML=h;
+}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));renderTable()});
+document.getElementById('onlyCommon').onchange=renderTable;
+function initChart(){
+  const sel=document.getElementById('cls');
+  sel.innerHTML=Object.keys(S.cls).map(c=>`<option value="${c}">${S.labels[c]}</option>`).join('');
+  if(S.cls['bar-100g'])sel.value='bar-100g';
+  sel.onchange=drawChart;
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{range=+b.dataset.r;document.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b));drawChart()});
+  document.getElementById('mode').onclick=e=>{mode=mode==='prem'?'rsd':'prem';e.target.textContent=mode==='prem'?'Prikaži RSD/g':'Prikaži premiju %';drawChart()};
+  drawChart();
+}
+function drawChart(){
+  const c=document.getElementById('cls').value,data=S.cls[c]||{};
+  const t0=range?S.t[S.t.length-1]-range*864e5:0;
+  const idx=S.t.map((t,i)=>t>=t0?i:-1).filter(i=>i>=0);
+  const ds=[];
+  for(const s in data){
+    ds.push({label:SHOPS[s],borderColor:COL(s),backgroundColor:COL(s),pointRadius:0,borderWidth:2,spanGaps:true,
+      data:idx.map(i=>({x:S.t[i],y:data[s][i]==null?null:mode==='prem'?data[s][i]:S.spot[i]*(1+data[s][i]/100)}))});
+  }
+  if(mode==='rsd')ds.push({label:'Spot',borderColor:COL('spot'),borderDash:[5,4],pointRadius:0,borderWidth:1.5,data:idx.map(i=>({x:S.t[i],y:S.spot[i]}))});
+  const cfg={type:'line',data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+    scales:{x:{type:'time',time:{tooltipFormat:'dd.MM.yyyy HH:mm'},grid:{color:COL('line')},ticks:{color:COL('mut')}},
+      y:{title:{display:true,text:mode==='prem'?'Premija nad spotom (%)':'RSD po gramu',color:COL('mut')},grid:{color:COL('line')},ticks:{color:COL('mut')}}},
+    plugins:{legend:{labels:{color:COL('ink'),usePointStyle:true}},tooltip:{callbacks:{label:x=>x.dataset.label+': '+(mode==='prem'?nf(x.parsed.y,2)+'%':nf(x.parsed.y)+' RSD/g')}}}}};
+  if(chart)chart.destroy();chart=new Chart(document.getElementById('chart'),cfg);
+}
+function renderAnalysis(){
+  if(!A){return}
+  document.getElementById('anmeta').textContent=`Period: ${tm(A.from_)} – ${tm(A.to)} (${nf(A.span_days,1)} dana, ${A.n_slots} mjerenja). Zaključci postaju pouzdani nakon 4–8 sedmica.`;
+  let h='<tr><th>Proizvod</th><th>Prodavnica</th><th>Premija (medijan)</th><th>Raspon 10–90%</th><th>Otkup vs spot</th><th>Formula: cijena/g ≈</th><th>R²</th><th>Premija kad spot raste / pada (24h)</th><th>Prenos rasta / pada u 1h</th><th>Kašnjenje rast / pad</th></tr>';
+  const rows=A.rows.filter(r=>L.rows.find(x=>x.cls===r.cls&&x.n_shops>=2));
+  for(const r of rows){
+    const t=r.trend,lg=r.lag;
+    h+=`<tr><td>${r.label}</td><td><span class="dot" style="background:${COL(r.shop)}"></span>${SHOPS[r.shop]}</td>
+      <td>${pc(r.prem_med)}</td><td class="sm">${pc(r.prem_p10,1)} – ${pc(r.prem_p90,1)}</td><td>${pc(r.bprem_med)}</td>
+      <td>${r.a==null?'–':nf(r.a,4)+' × spot '+(r.b>=0?'+ ':'− ')+nf(Math.abs(r.b))}</td><td>${r.r2==null?'–':nf(r.r2,3)}</td>
+      <td>${pc(t.up24h)} / ${pc(t.down24h)}</td>
+      <td>${lg?pc(lg.pass_up_1h,0)+' / '+pc(lg.pass_down_1h,0):'<span class="tag">treba više podataka</span>'}</td>
+      <td>${lg?(lg.half_up_min??'–')+' / '+(lg.half_down_min??'–')+' min':'–'}</td></tr>`;
+  }
+  document.getElementById('an').innerHTML=h;
+  document.getElementById('annote').innerHTML=`<b>Kako čitati:</b> „Formula“ je linearna procjena cijene po gramu čistog zlata iz spota u RSD/g; ako je koeficijent npr. 1,042 a dodatak blizu nule, prodavnica naplaćuje ~4,2% iznad spota.
+   „Premija kad spot raste / pada“ poredi premiju u periodima kad je spot u zadnja 24h porastao ili pao više od 0,5%. Ako je premija u padu veća, prodavnica sporije spušta cijene.
+   „Prenos u 1h“ pokazuje koliki dio promjene spota se vidi u cijeni u roku od sat vremena, posebno za rast i za pad (100% = odmah prati). „Kašnjenje“ je vrijeme do prenosa pola promjene.`;
+}
+</script>
+</body>
+</html>
