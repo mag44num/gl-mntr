@@ -110,80 +110,82 @@ def retry(fn, n=3):
                 return v
         except Exception as e:  # noqa: BLE001
             print(f"  pokušaj {i + 1}: {e}")
-        time.sleep(4)
+        if i < n - 1:
+            time.sleep(10)
     return None
 
 
 GS_PAGES = ["https://golden-space.rs/investicionozlato-argor-heraeus/",
             "https://golden-space.rs/investicionozlato-valcambi/"]
+GS_CACHE = os.path.join(ROOT, "data", "gs_cards.json")
+GS_HTML_EVERY_H = 24   # HTML (spisak proizvoda) osvježavamo jednom dnevno
+
+
+def gs_cards_from_html():
+    cards, kurs = {}, None
+    for url in GS_PAGES:
+        html = get_plain(url).text
+        soup = BeautifulSoup(html, "html.parser")
+        found = soup.select("article.card[data-id]")
+        if not found:
+            raise ValueError(f"nema kartica u HTML-u ({len(html)} znakova)")
+        for a in found:
+            h = a.find("h2")
+            cards[a["data-id"]] = dict(
+                name=" ".join(h.get_text().split()) if h else a["data-id"],
+                g=float(a.get("data-g", "nan")), kind=a.get("data-c"),
+                of=float(a.get("data-of", "nan")), s=int(a.get("data-s", 0) or 0))
+        m = re.search(r'"kurs"\s*:\s*([\d.]+)', html)
+        kurs = float(m.group(1)) if m else kurs
+    return cards, kurs
 
 
 def golden_space():
-    # Konfiguracija kartica (grami, faktor otkupa) iz HTML-a
-    def cards_from_html():
-        cards, html = {}, ""
-        for url in GS_PAGES:
-            html = get_plain(url).text
-            soup = BeautifulSoup(html, "html.parser")
-            for a in soup.select("article.card[data-id]"):
-                h = a.find("h2")
-                cards[a["data-id"]] = dict(
-                    name=" ".join(h.get_text().split()) if h else a["data-id"],
-                    g=float(a.get("data-g", "nan")), kind=a.get("data-c"),
-                    of=float(a.get("data-of", "nan")), s=int(a.get("data-s", 0) or 0))
-        m = re.search(r'"kurs"\s*:\s*([\d.]+)', html)
-        if not cards:
-            raise ValueError(f"nema kartica u HTML-u ({len(html)} znakova): {html[:150]!r}")
-        return cards, (float(m.group(1)) if m else None)
+    cache = {}
+    if os.path.exists(GS_CACHE):
+        with open(GS_CACHE, encoding="utf-8") as fh:
+            cache = json.load(fh)
+    cards = cache.get("cards", {})
+    age_h = (time.time() - cache.get("updated", 0)) / 3600
+    kurs = None
+    if not cards or age_h > GS_HTML_EVERY_H:
+        try:
+            cards_new, kurs = gs_cards_from_html()
+            cards = cards_new
+            with open(GS_CACHE, "w", encoding="utf-8") as fh:
+                json.dump({"updated": time.time(), "cards": cards}, fh, ensure_ascii=False, indent=1)
+        except Exception as e:  # noqa: BLE001
+            print("  golden-space html:", e)
+    if not cards:
+        raise ValueError("nema spiska proizvoda")
 
-    got = retry(cards_from_html) or ({}, None)
-    cards, kurs = got
-    # Svježe cijene iz WooCommerce Store API (HTML može biti iz keša)
     def store():
-        params = {"per_page": 100}
-        if cards:
-            params["include"] = ",".join(cards)
-        else:
-            return None
-        return get_plain("https://golden-space.rs/wp-json/wc/store/v1/products", params=params).json()
-    items = retry(store) or []
-    of_default = next((c["of"] for c in cards.values() if c["of"] == c["of"]), 0.95)
+        return get_plain("https://golden-space.rs/wp-json/wc/store/v1/products",
+                         params={"include": ",".join(cards), "per_page": 100}).json()
+    items = retry(store, 2) or []
     rows = []
-    seen = set()
     for p in items:
         pid = str(p["id"])
         pr = p.get("prices") or {}
-        if not pr.get("price"):
+        c = cards.get(pid)
+        if not c or not pr.get("price"):
             continue
         sell = int(pr["price"]) / 10 ** int(pr.get("currency_minor_unit", 0))
-        c = cards.get(pid, {})
-        name = c.get("name") or " ".join(p.get("name", "").split())
-        if "zlat" not in name.lower():
-            continue
-        g = c.get("g") if c.get("g") == c.get("g") else None
-        cl = classify(name, grams=g, kind="coin" if c.get("kind") == "coin" else None)
+        cl = classify(c["name"], grams=c["g"], kind="coin" if c.get("kind") == "coin" else "bar")
         if not cl or not sell:
             continue
-        of = c.get("of", of_default)
-        rows.append(dict(shop="goldenspace", pid=pid, name=name, sell=round(sell),
+        of = c.get("of", 0.95)
+        rows.append(dict(shop="goldenspace", pid=pid, name=c["name"], sell=round(sell),
                          buy=round(sell * of) if of == of else None,
                          in_stock=1 if p.get("is_in_stock", True) else 0, shop_upd="", **cl))
-        seen.add(pid)
-    # Ako API ne radi, koristi cijene iz HTML-a
-    for pid, c in cards.items():
-        if pid in seen or not c["s"]:
-            continue
-        cl = classify(c["name"], grams=c["g"], kind="coin" if c["kind"] == "coin" else "bar")
-        if cl:
-            rows.append(dict(shop="goldenspace", pid=pid, name=c["name"], sell=c["s"],
-                             buy=round(c["s"] * c["of"]) if c["of"] == c["of"] else None,
-                             in_stock=1, shop_upd="html", **cl))
     gs = {}
-    gj = retry(lambda: get_plain("https://golden-space.rs/last_gold_price.json").json(), 2)
-    if gj:
+    try:
+        gj = get_plain("https://golden-space.rs/last_gold_price.json").json()
         gs["gs_xau_eur"] = float(gj.get("xau_eur") or gj.get("xauPrice"))
         gs["gs_xau_usd"] = float(gj.get("xau_usd") or 0) or None
         gs["gs_eurusd"] = float(gj.get("eurusd") or 0) or None
+    except Exception as e:  # noqa: BLE001
+        print("  golden-space spot:", e)
     if kurs:
         gs["gs_kurs"] = kurs
     return rows, gs
