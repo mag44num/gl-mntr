@@ -20,8 +20,33 @@ def _g(x: float) -> str:
     return ("%g" % round(x, 3))
 
 
+BRANDS = {"argor": "argor", "valcambi": "valcambi"}
+BRAND_LABEL = {"argor": "Argor-Heraeus", "valcambi": "Valcambi"}
+
+
+def brand_of(name: str):
+    n = name.lower()
+    for k, v in BRANDS.items():
+        if k in n:
+            return v
+    return None
+
+
 def classify(name: str, grams: float | None = None, kind: str | None = None):
-    """Vraća dict(kind, cls, fine_g) ili None ako proizvod ne pratimo."""
+    """Prati samo Argor-Heraeus i Valcambi. Vraća dict(brand, kind, cls, fine_g) ili None.
+    cls = "<brend>:<vrsta>-<težina>", npr. "argor:bar-10g"."""
+    b = brand_of(name)
+    if not b:
+        return None
+    c = _classify(name, grams, kind)
+    if not c:
+        return None
+    c["brand"] = b
+    c["cls"] = f"{b}:{c['cls']}"
+    return c
+
+
+def _classify(name: str, grams: float | None = None, kind: str | None = None):
     n = " ".join(name.lower().replace(",", ".").split())
     if any(s in n for s in SKIP):
         return None

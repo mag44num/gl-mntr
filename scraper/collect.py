@@ -25,7 +25,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept-Language": "sr,en;q=0.8"})
 
-PRICE_COLS = ["ts", "shop", "pid", "name", "kind", "cls", "fine_g",
+PRICE_COLS = ["ts", "shop", "pid", "name", "brand", "kind", "cls", "fine_g",
               "sell", "buy", "in_stock", "shop_upd"]
 SPOT_COLS = ["ts", "xau_usd", "eurusd", "eurrsd", "xau_eur", "rsd_g",
              "src_xau", "src_eurusd", "src_eurrsd", "gs_xau_eur", "gs_kurs"]
@@ -114,18 +114,23 @@ def retry(fn, n=3):
     return None
 
 
+GS_PAGES = ["https://golden-space.rs/investicionozlato-argor-heraeus/",
+            "https://golden-space.rs/investicionozlato-valcambi/"]
+
+
 def golden_space():
     # Konfiguracija kartica (grami, faktor otkupa) iz HTML-a
     def cards_from_html():
-        html = get_plain("https://golden-space.rs/investiciono-zlato/").text
-        soup = BeautifulSoup(html, "html.parser")
-        cards = {}
-        for a in soup.select("article.card[data-id]"):
-            h = a.find("h2")
-            cards[a["data-id"]] = dict(
-                name=" ".join(h.get_text().split()) if h else a["data-id"],
-                g=float(a.get("data-g", "nan")), kind=a.get("data-c"),
-                of=float(a.get("data-of", "nan")), s=int(a.get("data-s", 0) or 0))
+        cards, html = {}, ""
+        for url in GS_PAGES:
+            html = get_plain(url).text
+            soup = BeautifulSoup(html, "html.parser")
+            for a in soup.select("article.card[data-id]"):
+                h = a.find("h2")
+                cards[a["data-id"]] = dict(
+                    name=" ".join(h.get_text().split()) if h else a["data-id"],
+                    g=float(a.get("data-g", "nan")), kind=a.get("data-c"),
+                    of=float(a.get("data-of", "nan")), s=int(a.get("data-s", 0) or 0))
         m = re.search(r'"kurs"\s*:\s*([\d.]+)', html)
         if not cards:
             raise ValueError(f"nema kartica u HTML-u ({len(html)} znakova): {html[:150]!r}")
@@ -139,7 +144,7 @@ def golden_space():
         if cards:
             params["include"] = ",".join(cards)
         else:
-            params["search"] = "Investiciono zlato"
+            return None
         return get_plain("https://golden-space.rs/wp-json/wc/store/v1/products", params=params).json()
     items = retry(store) or []
     of_default = next((c["of"] for c in cards.values() if c["of"] == c["of"]), 0.95)

@@ -34,7 +34,16 @@ def load():
     return p, s
 
 
+BRAND_ORDER = {"argor": 0, "valcambi": 1}
+BRAND_LABEL = {"argor": "Argor-Heraeus", "valcambi": "Valcambi"}
+
+
 def cls_sort_key(c):
+    b, _, c = c.rpartition(":")
+    return (BRAND_ORDER.get(b, 9),) + _sort_key(c)
+
+
+def _sort_key(c):
     kind, _, w = c.partition("-")
     order = {"bar": 0, "coin": 1, "pack": 2}.get(kind, 3)
     try:
@@ -56,11 +65,20 @@ LABELS = {"coin-dukat1": "Dukat (1)", "coin-dukat4": "Dukat (4, veliki)",
 
 
 def label(c):
+    b, _, c = c.rpartition(":")
+    base = _label(c)
+    return f"{BRAND_LABEL.get(b, b)} {base}".strip() if b else base
+
+
+def _label(c):
     if c in LABELS:
         return LABELS[c]
     kind, _, w = c.partition("-")
-    k = {"bar": "Poluga", "coin": "Kovanica", "pack": "Paket"}.get(kind, kind)
-    return f"{k} {w.replace('.', ',')}"
+    w = w.replace(".", ",").replace("g", " g").replace("oz", " oz").replace("1000 g", "1 kg")
+    if kind == "bar":
+        return w
+    k = {"coin": "kovanica", "pack": "paket"}.get(kind, kind)
+    return f"{k} {w}"
 
 
 def f(x, nd=4):
@@ -105,7 +123,7 @@ def build_latest(g, s, p):
         buys = {k: v["buy"] for k, v in shops.items() if v["buy"]}
         best_buy = max(buys, key=buys.get) if buys else None
         rt = (1 - shops[best_buy]["buy"] / shops[best]["sell"]) if best_buy else None
-        rows.append(dict(cls=c, label=label(c), fine_g=f(sub["fine_g"].iloc[0], 3),
+        rows.append(dict(cls=c, brand=c.rpartition(":")[0], label=label(c), fine_g=f(sub["fine_g"].iloc[0], 3),
                          n_shops=len(shops), shops=shops, best=best, best_buy=best_buy,
                          round_trip=f(rt)))
     names = (p[p["ts"] == p["ts"].max()].groupby(["shop", "cls"])["name"]

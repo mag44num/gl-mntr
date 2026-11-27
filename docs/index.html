@@ -42,7 +42,7 @@ button.on{background:var(--ink);color:var(--card)}.note{font-size:13px;color:var
     <div class="scroll"><table id="tbl"></table></div>
     <div class="note">Zeleno = najjeftinija prodaja za tu veličinu. „Najbolji otkup“ = gdje bi danas dobio najviše kad prodaješ.
       „Kupi pa prodaj“ = koliko % gubiš ako kupiš na najjeftinijem mjestu i odmah prodaš na mjestu sa najboljim otkupom.
-      Kod više brendova iste težine (npr. Valcambi, Argor, PAMP) uzima se najjeftiniji.</div>
+      Prate se samo Argor-Heraeus i Valcambi poluge; poredi se isti proizvođač i ista gramaža.</div>
   </div>
 
   <div class="card">
@@ -86,8 +86,10 @@ function renderTop(){
 function renderTable(){
   const only=document.getElementById('onlyCommon').checked;
   let h='<tr><th>Proizvod</th>'+Object.values(SHOPS).map(s=>`<th>${s}</th>`).join('')+'<th>Najbolji otkup</th><th>Kupi pa prodaj</th></tr>';
+  const BL={argor:'Argor-Heraeus',valcambi:'Valcambi'};let lastB='';
   for(const r of L.rows){
     if(only&&r.n_shops<2)continue;
+    if(r.brand!==lastB){lastB=r.brand;h+=`<tr><td colspan="6" style="padding-top:14px;font-weight:700;color:var(--gold)">${BL[r.brand]||r.brand}</td></tr>`}
     h+=`<tr><td>${r.label}<div class="sm">${nf(r.fine_g,2)} g čistog</div></td>`;
     for(const s in SHOPS){
       const x=r.shops[s];
@@ -107,7 +109,7 @@ document.getElementById('onlyCommon').onchange=renderTable;
 function initChart(){
   const sel=document.getElementById('cls');
   sel.innerHTML=Object.keys(S.cls).map(c=>`<option value="${c}">${S.labels[c]}</option>`).join('');
-  if(S.cls['bar-100g'])sel.value='bar-100g';
+  if(S.cls['argor:bar-100g'])sel.value='argor:bar-100g';
   sel.onchange=drawChart;
   document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{range=+b.dataset.r;document.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b));drawChart()});
   document.getElementById('mode').onclick=e=>{mode=mode==='prem'?'rsd':'prem';e.target.textContent=mode==='prem'?'Prikaži RSD/g':'Prikaži premiju %';drawChart()};

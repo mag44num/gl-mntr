@@ -2,7 +2,7 @@
 
 Svakih 15 minuta (GitHub Actions) bilježi prodajne i otkupne cijene investicionog zlata iz tri domaće prodavnice i spot cijenu zlata, pa iz toga računa:
 
-- gdje je u datom trenutku najjeftinije kupiti svaku veličinu (1 g, 10 g, 1 oz, 100 g…),
+- gdje je u datom trenutku najjeftinije kupiti isti proizvod (samo **Argor-Heraeus** i **Valcambi**, sve gramaže),
 - premiju svake prodavnice nad spotom i raspon između prodajne i otkupne cijene,
 - procjenu formule po kojoj prodavnica formira cijenu, i da li se ona razlikuje kad spot raste i kad pada.
 
@@ -14,7 +14,7 @@ Svakih 15 minuta (GitHub Actions) bilježi prodajne i otkupne cijene investicion
 |---|---|
 | Tavex | `tavex.rs/zlato/` – cijene iz `data-pricelist` atributa (kupovina 1 kom, otkup 1 kom) |
 | Gaga | `menjacnicegaga.rs/bs/brzi-cenovnik-zlato-i-srebro` – tabela cjenovnika |
-| Golden Space | `golden-space.rs/investiciono-zlato/` + WooCommerce Store API; otkup = prodajna × faktor sa stranice (trenutno 0,95) |
+| Golden Space | `golden-space.rs/investicionozlato-argor-heraeus/` i `/investicionozlato-valcambi/` + WooCommerce Store API; otkup = prodajna × faktor sa stranice (trenutno 0,95) |
 | Spot XAU/USD | Swissquote javni feed → rezerva gold-api.com → rezerva Golden Space `last_gold_price.json` |
 | EUR/USD | Swissquote → open.er-api.com |
 | EUR/RSD | NBS srednji kurs (kurs.resenje.org) → open.er-api.com |
