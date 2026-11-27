@@ -1,12 +1,18 @@
 name: collect
 
+# GitHub-ov "schedule" je nepouzdan (kod ovog repoa se nije ni pokretao), zato:
+# jedan run radi ~5,5 sati i mjeri na svaki 15-minutni slot, pa na kraju
+# sam pokrene sljedeći run (workflow_dispatch preko GITHUB_TOKEN je dozvoljen).
+# Schedule ostaje kao rezerva koja ponovo pokreće lanac ako se prekine.
+
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7 */2 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: collect
@@ -15,7 +21,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,16 +29,27 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Prikupljanje
-        run: python scraper/collect.py
-      - name: Analiza i JSON za dashboard
-        run: python scraper/build.py
-      - name: Commit
+      - name: Petlja prikupljanja (svakih 15 min, ~5,5 h)
         run: |
           git config user.name "gl-mntr-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data docs/data
-          git diff --cached --quiet && exit 0
-          git commit -q -m "podaci $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 7; done
-          exit 1
+          end=$(( $(date +%s) + 5*3600 + 30*60 ))
+          while true; do
+            git pull --rebase -q || true
+            python scraper/collect.py || echo "collect greška"
+            python scraper/build.py || echo "build greška"
+            git add data docs/data
+            if ! git diff --cached --quiet; then
+              git commit -q -m "podaci $(date -u +%Y-%m-%dT%H:%MZ)"
+              for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 7; done
+            fi
+            now=$(date +%s)
+            next=$(( (now / 900 + 1) * 900 + 20 ))
+            if [ "$next" -ge "$end" ]; then break; fi
+            sleep $(( next - now ))
+          done
+      - name: Pokreni sljedeći run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run collect.yml --ref main -R "$GITHUB_REPOSITORY"
