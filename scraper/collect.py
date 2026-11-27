@@ -37,6 +37,16 @@ def get(url, **kw):
     return r
 
 
+def get_plain(url, **kw):
+    """Bez sesije i dodatnih zaglavlja (Golden Space drugačije odgovara na sesiju)."""
+    r = requests.get(url, headers={"User-Agent": UA}, timeout=25, **kw)
+    r.raise_for_status()
+    if "json" in url or "wp-json" in url:
+        if "json" not in r.headers.get("content-type", ""):
+            raise ValueError(f"nije JSON ({r.status_code}, {r.headers.get('content-type')}): {r.text[:150]!r}")
+    return r
+
+
 def num(txt):
     """'1.293.741 RSD' -> 1293741"""
     m = re.search(r"(\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?\s*RSD", txt)
@@ -107,7 +117,7 @@ def retry(fn, n=3):
 def golden_space():
     # Konfiguracija kartica (grami, faktor otkupa) iz HTML-a
     def cards_from_html():
-        html = get("https://golden-space.rs/investiciono-zlato/").text
+        html = get_plain("https://golden-space.rs/investiciono-zlato/").text
         soup = BeautifulSoup(html, "html.parser")
         cards = {}
         for a in soup.select("article.card[data-id]"):
@@ -117,7 +127,9 @@ def golden_space():
                 g=float(a.get("data-g", "nan")), kind=a.get("data-c"),
                 of=float(a.get("data-of", "nan")), s=int(a.get("data-s", 0) or 0))
         m = re.search(r'"kurs"\s*:\s*([\d.]+)', html)
-        return (cards, float(m.group(1)) if m else None) if cards else None
+        if not cards:
+            raise ValueError(f"nema kartica u HTML-u ({len(html)} znakova): {html[:150]!r}")
+        return cards, (float(m.group(1)) if m else None)
 
     got = retry(cards_from_html) or ({}, None)
     cards, kurs = got
@@ -128,7 +140,7 @@ def golden_space():
             params["include"] = ",".join(cards)
         else:
             params["search"] = "Investiciono zlato"
-        return get("https://golden-space.rs/wp-json/wc/store/v1/products", params=params).json()
+        return get_plain("https://golden-space.rs/wp-json/wc/store/v1/products", params=params).json()
     items = retry(store) or []
     of_default = next((c["of"] for c in cards.values() if c["of"] == c["of"]), 0.95)
     rows = []
@@ -162,7 +174,7 @@ def golden_space():
                              buy=round(c["s"] * c["of"]) if c["of"] == c["of"] else None,
                              in_stock=1, shop_upd="html", **cl))
     gs = {}
-    gj = retry(lambda: get("https://golden-space.rs/last_gold_price.json").json(), 2)
+    gj = retry(lambda: get_plain("https://golden-space.rs/last_gold_price.json").json(), 2)
     if gj:
         gs["gs_xau_eur"] = float(gj.get("xau_eur") or gj.get("xauPrice"))
         gs["gs_xau_usd"] = float(gj.get("xau_usd") or 0) or None
