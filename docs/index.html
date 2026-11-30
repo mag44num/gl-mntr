@@ -162,10 +162,10 @@ function drawChart2(){
     ds.push({label:SHOPS[s]+' – prodaja',borderColor:COL(s),backgroundColor:COL(s),pointRadius:0,borderWidth:2,spanGaps:true,
       data:idx.map(i=>({x:S.t[i],y:price(S.cls[c][s][i],i)}))});
     if(document.getElementById('showBuy').checked&&S.buy&&S.buy[c]&&S.buy[c][s])
-      ds.push({label:SHOPS[s]+' – otkup',borderColor:COL(s),backgroundColor:COL(s),borderDash:[6,4],pointRadius:0,borderWidth:1.5,spanGaps:true,
+      ds.push({label:SHOPS[s]+' – otkup',pointStyle:'dash',borderColor:COL(s),backgroundColor:COL(s),borderDash:[6,4],pointRadius:0,borderWidth:1.5,spanGaps:true,
         data:idx.map(i=>({x:S.t[i],y:price(S.buy[c][s][i],i)}))});
   }
-  if(document.getElementById('showSpot').checked)ds.push({label:'Vrijednost po spotu',borderColor:COL('spot'),borderDash:[2,3],pointRadius:0,borderWidth:1.5,data:idx.map(i=>({x:S.t[i],y:Math.round(S.spot[i]*fine)}))});
+  if(document.getElementById('showSpot').checked)ds.push({label:'Vrijednost po spotu',pointStyle:'line',backgroundColor:COL('spot'),borderColor:COL('spot'),borderDash:[2,3],pointRadius:0,borderWidth:1.5,data:idx.map(i=>({x:S.t[i],y:Math.round(S.spot[i]*fine)}))});
   const cfg={type:'line',data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
     scales:{x:{type:'time',time:{tooltipFormat:'dd.MM.yyyy HH:mm'},grid:{color:COL('line')},ticks:{color:COL('mut')}},
       y:{title:{display:true,text:'RSD po komadu',color:COL('mut')},grid:{color:COL('line')},ticks:{color:COL('mut'),callback:v=>nf(v)}}},
