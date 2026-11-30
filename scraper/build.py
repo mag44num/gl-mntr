@@ -146,17 +146,21 @@ def build_series(g, s):
     new = sp[sp.index >= cut]
     spot = pd.concat([old, new])
     idx = spot.index
-    out = dict(t=[int(x.timestamp() * 1000) for x in idx], spot=[f(v, 1) for v in spot.values],
-               cls={}, labels={c: label(c) for c in common})
+    out = dict(t=[int(x.timestamp() * 1000) for x in idx], spot=[f(v, 3) for v in spot.values],
+               cls={}, buy={}, labels={c: label(c) for c in common},
+               fine={c: f(g.loc[g["cls"] == c, "fine_g"].iloc[0], 4) for c in common})
+    def ser_of(sub):
+        ser = pd.concat([sub[sub.index < cut].resample("1h").mean(), sub[sub.index >= cut]])
+        return ser[~ser.index.duplicated()].reindex(idx)
+
     for c in common:
-        out["cls"][c] = {}
+        out["cls"][c], out["buy"][c] = {}, {}
         for shop in SHOPS:
-            sub = g[(g["cls"] == c) & (g["shop"] == shop)].set_index("ts")["prem"]
+            sub = g[(g["cls"] == c) & (g["shop"] == shop)].set_index("ts")
             if sub.empty:
                 continue
-            ser = pd.concat([sub[sub.index < cut].resample("1h").mean(), sub[sub.index >= cut]])
-            ser = ser[~ser.index.duplicated()].reindex(idx)
-            out["cls"][c][shop] = [f(v * 100, 3) for v in ser.values]
+            out["cls"][c][shop] = [f(v * 100, 4) for v in ser_of(sub["prem"]).values]
+            out["buy"][c][shop] = [f(v * 100, 4) for v in ser_of(sub["bprem"]).values]
     return out
 
 

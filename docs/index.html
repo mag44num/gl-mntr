@@ -57,6 +57,18 @@ button.on{background:var(--ink);color:var(--card)}.note{font-size:13px;color:var
   </div>
 
   <div class="card">
+    <h2>Cijena proizvoda u dinarima</h2>
+    <div class="controls">
+      <select id="cls2"></select>
+      <button data-r2="1">1 dan</button><button data-r2="7" class="on">7 dana</button><button data-r2="30">30 dana</button><button data-r2="0">Sve</button>
+      <label class="sm"><input type="checkbox" id="showBuy"> prikaži i otkupne cijene</label>
+      <label class="sm"><input type="checkbox" id="showSpot" checked> vrijednost po spotu</label>
+    </div>
+    <div style="height:380px"><canvas id="chart2"></canvas></div>
+    <div class="note">Prodajna cijena jednog komada u RSD (puna linija); otkupna cijena isprekidano. „Vrijednost po spotu“ = koliko vrijedi zlato u tom komadu po berzanskoj cijeni.</div>
+  </div>
+
+  <div class="card">
     <h2>Formula po prodavnici (procjena iz podataka)</h2>
     <div class="sm" id="anmeta"></div>
     <div class="scroll"><table id="an"></table></div>
@@ -73,7 +85,7 @@ let L,S,A,view='price',range=7,mode='prem',chart;
 const bust='?v='+Math.floor(Date.now()/60000);
 Promise.all(['latest','series','analysis'].map(n=>fetch('data/'+n+'.json'+bust).then(r=>r.ok?r.json():null))).then(([l,s,a])=>{
   if(!l){document.getElementById('meta').textContent='Još nema podataka – sačekaj prvo pokretanje.';return}
-  L=l;S=s;A=a;renderTop();renderTable();initChart();renderAnalysis();
+  L=l;S=s;A=a;renderTop();renderTable();initChart();initChart2();renderAnalysis();
 });
 function renderTop(){
   const sp=L.spot;
@@ -130,6 +142,35 @@ function drawChart(){
       y:{title:{display:true,text:mode==='prem'?'Premija nad spotom (%)':'RSD po gramu',color:COL('mut')},grid:{color:COL('line')},ticks:{color:COL('mut')}}},
     plugins:{legend:{labels:{color:COL('ink'),usePointStyle:true}},tooltip:{callbacks:{label:x=>x.dataset.label+': '+(mode==='prem'?nf(x.parsed.y,2)+'%':nf(x.parsed.y)+' RSD/g')}}}}};
   if(chart)chart.destroy();chart=new Chart(document.getElementById('chart'),cfg);
+}
+let range2=7,chart2;
+function initChart2(){
+  const sel=document.getElementById('cls2');
+  sel.innerHTML=Object.keys(S.cls).map(c=>`<option value="${c}">${S.labels[c]}</option>`).join('');
+  if(S.cls['argor:bar-100g'])sel.value='argor:bar-100g';
+  sel.onchange=drawChart2;document.getElementById('showBuy').onchange=drawChart2;document.getElementById('showSpot').onchange=drawChart2;
+  document.querySelectorAll('[data-r2]').forEach(b=>b.onclick=()=>{range2=+b.dataset.r2;document.querySelectorAll('[data-r2]').forEach(x=>x.classList.toggle('on',x===b));drawChart2()});
+  drawChart2();
+}
+function drawChart2(){
+  const c=document.getElementById('cls2').value,fine=(S.fine||{})[c]||1;
+  const t0=range2?S.t[S.t.length-1]-range2*864e5:0;
+  const idx=S.t.map((t,i)=>t>=t0?i:-1).filter(i=>i>=0);
+  const price=(p,i)=>p==null?null:Math.round(S.spot[i]*fine*(1+p/100));
+  const ds=[];
+  for(const s in (S.cls[c]||{})){
+    ds.push({label:SHOPS[s]+' – prodaja',borderColor:COL(s),backgroundColor:COL(s),pointRadius:0,borderWidth:2,spanGaps:true,
+      data:idx.map(i=>({x:S.t[i],y:price(S.cls[c][s][i],i)}))});
+    if(document.getElementById('showBuy').checked&&S.buy&&S.buy[c]&&S.buy[c][s])
+      ds.push({label:SHOPS[s]+' – otkup',borderColor:COL(s),backgroundColor:COL(s),borderDash:[6,4],pointRadius:0,borderWidth:1.5,spanGaps:true,
+        data:idx.map(i=>({x:S.t[i],y:price(S.buy[c][s][i],i)}))});
+  }
+  if(document.getElementById('showSpot').checked)ds.push({label:'Vrijednost po spotu',borderColor:COL('spot'),borderDash:[2,3],pointRadius:0,borderWidth:1.5,data:idx.map(i=>({x:S.t[i],y:Math.round(S.spot[i]*fine)}))});
+  const cfg={type:'line',data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+    scales:{x:{type:'time',time:{tooltipFormat:'dd.MM.yyyy HH:mm'},grid:{color:COL('line')},ticks:{color:COL('mut')}},
+      y:{title:{display:true,text:'RSD po komadu',color:COL('mut')},grid:{color:COL('line')},ticks:{color:COL('mut'),callback:v=>nf(v)}}},
+    plugins:{legend:{labels:{color:COL('ink'),usePointStyle:true}},tooltip:{callbacks:{label:x=>x.dataset.label+': '+nf(x.parsed.y)+' RSD'}}}}};
+  if(chart2)chart2.destroy();chart2=new Chart(document.getElementById('chart2'),cfg);
 }
 function renderAnalysis(){
   if(!A){return}
