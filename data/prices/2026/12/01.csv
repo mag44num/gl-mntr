@@ -3449,3 +3449,49 @@ ts,shop,pid,name,brand,kind,cls,fine_g,sell,buy,in_stock,shop_upd
 2026-12-01T17:30Z,goldenspace,6223,Zlatna pločica Argor-Heraeus 5 g,argor,bar,argor:bar-5g,5.0,69588,66109,1,
 2026-12-01T17:30Z,goldenspace,12802,Zlatna pločica Argor-Heraeus 2 g,argor,bar,argor:bar-2g,2.0,30421,28900,1,
 2026-12-01T17:30Z,goldenspace,12799,Zlatna pločica Argor-Heraeus 1 g,argor,bar,argor:bar-1g,1.0,15444,14672,1,
+2026-12-01T17:45Z,tavex,"12 komada 2,5 grama zlatna poluga Valcambi Suisse","12 komada 2,5 grama zlatna poluga Valcambi Suisse",valcambi,pack,valcambi:pack-12x2.5g,30.0,431462,407961,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,Zlatna poluga 1kg Valcambi,Zlatna poluga 1kg Valcambi,valcambi,bar,valcambi:bar-1000g,1000.0,12925639,,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,100 grama zlatna poluga Valcambi Suisse,100 grama zlatna poluga Valcambi Suisse,valcambi,bar,valcambi:bar-100g,100.0,1307621,1264496,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,100 grama zlatna poluga Argor-Heraeus,100 grama zlatna poluga Argor-Heraeus,argor,bar,argor:bar-100g,100.0,1307621,1264496,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,50 grama zlatna poluga Valcambi Suisse,50 grama zlatna poluga Valcambi Suisse,valcambi,bar,valcambi:bar-50g,50.0,656322,632877,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,50 grama zlatna poluga Argor-Heraeus,50 grama zlatna poluga Argor-Heraeus,argor,bar,argor:bar-50g,50.0,656322,632877,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,1 oz (31.10g) zlatna poluga Valcambi Suisse,1 oz (31.10g) zlatna poluga Valcambi Suisse,valcambi,bar,valcambi:bar-1oz,31.103477,410619,397985,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,1 oz (31.10g) zlatna poluga Argor-Heraeus,1 oz (31.10g) zlatna poluga Argor-Heraeus,argor,bar,argor:bar-1oz,31.103477,410619,397985,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,Zlatna poluga 20g Valcambi,Zlatna poluga 20g Valcambi,valcambi,bar,valcambi:bar-20g,20.0,265538,254403,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,Zlatna poluga 10g Valcambi,Zlatna poluga 10g Valcambi,valcambi,bar,valcambi:bar-10g,10.0,133524,127580,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,10 grama zlatna poluga Argor-Heraeus,10 grama zlatna poluga Argor-Heraeus,argor,bar,argor:bar-10g,10.0,133524,127580,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,Zlatna poluga 5g Valcambi,Zlatna poluga 5g Valcambi,valcambi,bar,valcambi:bar-5g,5.0,68517,65105,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,5 grama zlatna poluga Argor-Heraeus,5 grama zlatna poluga Argor-Heraeus,argor,bar,argor:bar-5g,5.0,68517,65105,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,Zlatna poluga 2.5g Valcambi,Zlatna poluga 2.5g Valcambi,valcambi,bar,valcambi:bar-2.5g,2.5,35955,32805,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,2 grama zlatna poluga Argor-Heraeus,2 grama zlatna poluga Argor-Heraeus,argor,bar,argor:bar-2g,2.0,28762,26243,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,1 gram zlatna poluga Valcambi Suisse,1 gram zlatna poluga Valcambi Suisse,valcambi,bar,valcambi:bar-1g,1.0,15686,13987,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,100 x 1 gram zlatna poluga Valcambi Suisse CombiBar,100 x 1 gram zlatna poluga Valcambi Suisse CombiBar,valcambi,pack,valcambi:pack-100x1g,100.0,1317664,1270772,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,50 x 1 gram zlatna poluga Valcambi Suisse CombiBar,50 x 1 gram zlatna poluga Valcambi Suisse CombiBar,valcambi,pack,valcambi:pack-50x1g,50.0,683930,639777,1,pre 1 minutu
+2026-12-01T17:45Z,tavex,20 x 1 gram zlatna poluga Valcambi Suisse CombiBar,20 x 1 gram zlatna poluga Valcambi Suisse CombiBar,valcambi,pack,valcambi:pack-20x1g,20.0,274574,259672,1,pre 1 minutu
+2026-12-01T17:45Z,gaga,Argor Heraeus poluga 1 g,Argor Heraeus poluga 1 g,argor,bar,argor:bar-1g,1.0,15709,12513,1,
+2026-12-01T17:45Z,gaga,Argor Heraeus poluga 2 g,Argor Heraeus poluga 2 g,argor,bar,argor:bar-2g,2.0,29079,25026,1,
+2026-12-01T17:45Z,gaga,Argor Heraeus poluga 5 g,Argor Heraeus poluga 5 g,argor,bar,argor:bar-5g,5.0,68152,62564,1,
+2026-12-01T17:45Z,gaga,Argor Heraeus poluga 10 g,Argor Heraeus poluga 10 g,argor,bar,argor:bar-10g,10.0,131920,125128,1,
+2026-12-01T17:45Z,gaga,Argor Heraeus poluga 20 g,Argor Heraeus poluga 20 g,argor,bar,argor:bar-20g,20.0,260419,250256,1,
+2026-12-01T17:45Z,gaga,Argor Heraeus poluga 1 unca,Argor Heraeus poluga 1 unca,argor,bar,argor:bar-1oz,31.103477,406157,389191,1,
+2026-12-01T17:45Z,gaga,Argor Heraeus poluga 50 g,Argor Heraeus poluga 50 g,argor,bar,argor:bar-50g,50.0,646555,625639,1,
+2026-12-01T17:45Z,gaga,Argor Heraeus poluga 100 g,Argor Heraeus poluga 100 g,argor,bar,argor:bar-100g,100.0,1290585,1251278,1,
+2026-12-01T17:45Z,goldenspace,14624,Zlatna poluga Valcambi 1000 g,valcambi,bar,valcambi:bar-1000g,1000.0,12947613,12300232,0,
+2026-12-01T17:45Z,goldenspace,14620,Zlatna poluga Valcambi 500 g,valcambi,bar,valcambi:bar-500g,500.0,6476836,6152994,0,
+2026-12-01T17:45Z,goldenspace,14616,Zlatna poluga Valcambi 250 g,valcambi,bar,valcambi:bar-250g,250.0,3238418,3076497,0,
+2026-12-01T17:45Z,goldenspace,14613,Zlatna pločica Valcambi 100 g,valcambi,bar,valcambi:bar-100g,100.0,1307699,1242314,0,
+2026-12-01T17:45Z,goldenspace,14612,Zlatna pločica Valcambi 50 g,valcambi,bar,valcambi:bar-50g,50.0,660878,627834,0,
+2026-12-01T17:45Z,goldenspace,14611,"Zlatna pločica Valcambi 1 oz (31,1 g)",valcambi,bar,valcambi:bar-1oz,31.103477,413293,392628,0,
+2026-12-01T17:45Z,goldenspace,14609,Zlatna pločica Valcambi 20 g,valcambi,bar,valcambi:bar-20g,20.0,267056,253703,0,
+2026-12-01T17:45Z,goldenspace,14606,Zlatna pločica Valcambi 10 g,valcambi,bar,valcambi:bar-10g,10.0,135071,128317,0,
+2026-12-01T17:45Z,goldenspace,14605,Zlatna pločica Valcambi 5 g,valcambi,bar,valcambi:bar-5g,5.0,69623,66142,0,
+2026-12-01T17:45Z,goldenspace,14603,"Zlatna pločica Valcambi 2,5 g",valcambi,bar,valcambi:bar-2.5g,2.5,37268,35405,0,
+2026-12-01T17:45Z,goldenspace,14578,Zlatna pločica Valcambi 1 g,valcambi,bar,valcambi:bar-1g,1.0,15452,14679,0,
+2026-12-01T17:45Z,goldenspace,6238,Zlatna pločica Argor-Heraeus 100 g,argor,bar,argor:bar-100g,100.0,1307699,1242314,1,
+2026-12-01T17:45Z,goldenspace,6235,Zlatna pločica Argor-Heraeus 50 g,argor,bar,argor:bar-50g,50.0,660878,627834,1,
+2026-12-01T17:45Z,goldenspace,6232,"Zlatna pločica Argor-Heraeus 1 oz (31,1 g)",argor,bar,argor:bar-1oz,31.103477,413293,392628,1,
+2026-12-01T17:45Z,goldenspace,6229,Zlatna pločica Argor-Heraeus 20 g,argor,bar,argor:bar-20g,20.0,267056,253703,1,
+2026-12-01T17:45Z,goldenspace,6226,Zlatna pločica Argor-Heraeus 10 g,argor,bar,argor:bar-10g,10.0,135071,128317,1,
+2026-12-01T17:45Z,goldenspace,6223,Zlatna pločica Argor-Heraeus 5 g,argor,bar,argor:bar-5g,5.0,69623,66142,1,
+2026-12-01T17:45Z,goldenspace,12802,Zlatna pločica Argor-Heraeus 2 g,argor,bar,argor:bar-2g,2.0,30436,28914,1,
+2026-12-01T17:45Z,goldenspace,12799,Zlatna pločica Argor-Heraeus 1 g,argor,bar,argor:bar-1g,1.0,15452,14679,1,
