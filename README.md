@@ -1,6 +1,6 @@
 # gl-mntr – praćenje cijene investicionog zlata
 
-Svakih 15 minuta (GitHub Actions) bilježi prodajne i otkupne cijene investicionog zlata iz tri domaće prodavnice i spot cijenu zlata, pa iz toga računa:
+Svakih 15 minuta (GitHub Actions) bilježi prodajne i otkupne cijene investicionog zlata iz četiri domaće prodavnice i spot cijenu zlata, pa iz toga računa:
 
 - gdje je u datom trenutku najjeftinije kupiti isti proizvod (samo **Argor-Heraeus** i **Valcambi**, sve gramaže),
 - premiju svake prodavnice nad spotom i raspon između prodajne i otkupne cijene,
@@ -15,6 +15,7 @@ Svakih 15 minuta (GitHub Actions) bilježi prodajne i otkupne cijene investicion
 | Tavex | `tavex.rs/zlato/` – cijene iz `data-pricelist` atributa (kupovina 1 kom, otkup 1 kom) |
 | Gaga | `menjacnicegaga.rs/bs/brzi-cenovnik-zlato-i-srebro` – tabela cjenovnika |
 | Golden Space | `golden-space.rs/investicionozlato-argor-heraeus/` i `/investicionozlato-valcambi/` + WooCommerce Store API; otkup = prodajna × faktor sa stranice (trenutno 0,95) |
+| Zlatara AS | spisak iz `bc-data` JSON-a na `zlatara-as.rs/investiciono-zlato/brzi-cenovnik/` (jednom dnevno), cijene iz `/wp-json/zas-live/v1/quotes`; otkup = tarifa „Kupljeno kod nas, neoštećena poluga“ (RSD/g sa `/otkup-zlata/`) × gramaža |
 | Spot XAU/USD | Swissquote javni feed → rezerva gold-api.com → rezerva Golden Space `last_gold_price.json` |
 | EUR/USD | Swissquote → open.er-api.com |
 | EUR/RSD | NBS srednji kurs (kurs.resenje.org) → open.er-api.com |

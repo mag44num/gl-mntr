@@ -8,7 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <style>
 :root{--bg:#faf8f3;--card:#fff;--ink:#1d1b16;--mut:#6f6a5e;--line:#e6e1d4;--gold:#b8892b;--best:#e7f4e4;--bestink:#22662a;
-  --tavex:#2f6db5;--gaga:#c0442f;--goldenspace:#b8892b;--spot:#444}
+  --tavex:#2f6db5;--gaga:#c0442f;--goldenspace:#b8892b;--zlataraas:#2e8b57;--spot:#444}
 @media (prefers-color-scheme:dark){:root{--bg:#17160f;--card:#211f17;--ink:#eee9dc;--mut:#a49d8b;--line:#38352a;--best:#1f3a20;--bestink:#9fdc9f;--spot:#bbb}}
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 header{padding:20px 24px 8px;max-width:1200px;margin:auto}h1{margin:0 0 4px;font-size:22px}h2{font-size:17px;margin:0 0 12px}
@@ -76,7 +76,7 @@ button.on{background:var(--ink);color:var(--card)}.note{font-size:13px;color:var
   </div>
 </div>
 <script>
-const SHOPS={tavex:'Tavex',gaga:'Gaga',goldenspace:'Golden Space'};
+const SHOPS={tavex:'Tavex',gaga:'Gaga',goldenspace:'Golden Space',zlataraas:'Zlatara AS'};
 const COL=s=>getComputedStyle(document.documentElement).getPropertyValue('--'+s).trim();
 const nf=(v,d=0)=>v==null?'–':new Intl.NumberFormat('sr-RS',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
 const pc=(v,d=2)=>v==null?'–':nf(v*100,d)+'%';
@@ -101,7 +101,7 @@ function renderTable(){
   const BL={argor:'Argor-Heraeus',valcambi:'Valcambi'};let lastB='';
   for(const r of L.rows){
     if(only&&r.n_shops<2)continue;
-    if(r.brand!==lastB){lastB=r.brand;h+=`<tr><td colspan="6" style="padding-top:14px;font-weight:700;color:var(--gold)">${BL[r.brand]||r.brand}</td></tr>`}
+    if(r.brand!==lastB){lastB=r.brand;h+=`<tr><td colspan="7" style="padding-top:14px;font-weight:700;color:var(--gold)">${BL[r.brand]||r.brand}</td></tr>`}
     h+=`<tr><td>${r.label}<div class="sm">${nf(r.fine_g,2)} g čistog</div></td>`;
     for(const s in SHOPS){
       const x=r.shops[s];

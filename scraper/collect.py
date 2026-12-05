@@ -17,7 +17,7 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, os.path.dirname(__file__))
-from products import OZ, classify  # noqa: E402
+from products import OZ, brand_of, classify  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -191,6 +191,79 @@ def golden_space():
     return rows, gs
 
 
+ZAS = "https://www.zlatara-as.rs"
+ZAS_CACHE = os.path.join(ROOT, "data", "zas_products.json")
+
+
+def zas_products():
+    """Spisak proizvoda (id, naziv, brend, masa) iz JSON-a u brzom cjenovniku; osvježava se jednom dnevno."""
+    cache = {}
+    if os.path.exists(ZAS_CACHE):
+        with open(ZAS_CACHE, encoding="utf-8") as fh:
+            cache = json.load(fh)
+    if cache.get("products") and time.time() - cache.get("updated", 0) < 24 * 3600:
+        return cache["products"]
+    try:
+        html = get_plain(f"{ZAS}/investiciono-zlato/brzi-cenovnik/").text
+        m = re.search(r'<script id="bc-data" type="application/json">(.*?)</script>', html, re.S)
+        if not m:
+            raise ValueError("nema bc-data")
+        prods = {}
+        for x in json.loads(m.group(1)):
+            if x.get("metal") == "gold" and x.get("kind") == "bar" and brand_of(x.get("brand", "")):
+                prods[str(x["id"])] = dict(name=x["name"], brand=x["brand"], g=float(x["mass"]))
+        if not prods:
+            raise ValueError("prazan spisak")
+        with open(ZAS_CACHE, "w", encoding="utf-8") as fh:
+            json.dump({"updated": time.time(), "products": prods}, fh, ensure_ascii=False, indent=1)
+        return prods
+    except Exception as e:  # noqa: BLE001
+        print("  zlatara-as spisak:", e)
+        return cache.get("products", {})
+
+
+def zas_buyback_rate():
+    """Otkup neoštećenih poluga kupljenih kod njih, RSD po gramu (stranica /otkup-zlata/)."""
+    html = get_plain(f"{ZAS}/otkup-zlata/", params={"bc_otkup": int(time.time())}).text
+    soup = BeautifulSoup(html, "html.parser")
+    cell = soup.select_one('[data-id="d8e3dec"] [data-id="6d9fb26"] [data-id="649be22"]')
+    txt = cell.get_text(" ", strip=True) if cell else ""
+    m = re.search(r"(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{1,2}))?\s*RSD\s*/\s*g", txt)
+    if not m:
+        raise ValueError(f"otkupna tarifa nije nađena ({txt[:60]!r})")
+    return int(m.group(1).replace(".", "")) + (int(m.group(2)) / 10 ** len(m.group(2)) if m.group(2) else 0)
+
+
+def zlatara_as():
+    prods = zas_products()
+    if not prods:
+        raise ValueError("nema spiska proizvoda")
+    ids = list(prods)
+    items = {}
+    for i in range(0, len(ids), 30):
+        chunk = ids[i:i + 30]
+        j = get_plain(f"{ZAS}/wp-json/zas-live/v1/quotes",
+                      params={"ids": ",".join(chunk), "_": f"{int(time.time() * 1000)}-{i}"}).json()
+        items.update({str(k): v for k, v in (j.get("items") or {}).items()})
+    try:
+        rate = zas_buyback_rate()
+    except Exception as e:  # noqa: BLE001
+        print("  zlatara-as otkup:", e)
+        rate = None
+    rows = []
+    for pid, p in prods.items():
+        q = items.get(pid)
+        if not q or not q.get("display_price"):
+            continue
+        cl = classify(p["name"] + " " + p["brand"], grams=p["g"], kind="bar")
+        if not cl:
+            continue
+        buy = round(rate * p["g"]) if rate and p["g"] <= 100 else None
+        rows.append(dict(shop="zlataraas", pid=pid, name=p["name"], sell=round(q["display_price"]), buy=buy,
+                         in_stock=0 if q.get("stock_status") == "outofstock" else 1, shop_upd="", **cl))
+    return rows
+
+
 # ---------------------------------------------------------------- spot i kurs
 
 def swissquote(pair):
@@ -255,7 +328,7 @@ def main():
     slot = now.replace(minute=now.minute // 15 * 15, second=0, microsecond=0)
     ts = slot.strftime("%Y-%m-%dT%H:%MZ")
     rows, gs, errors = [], {}, []
-    for name, fn in (("tavex", tavex), ("gaga", gaga), ("goldenspace", golden_space)):
+    for name, fn in (("tavex", tavex), ("gaga", gaga), ("goldenspace", golden_space), ("zlataraas", zlatara_as)):
         try:
             res = fn()
             if name == "goldenspace":

@@ -13,7 +13,7 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "data")
-SHOPS = ["tavex", "gaga", "goldenspace"]
+SHOPS = ["tavex", "gaga", "goldenspace", "zlataraas"]
 SLOT = pd.Timedelta(minutes=15)
 FULL_DAYS = 30          # zadnjih 30 dana u punoj rezoluciji, starije po satu
 MIN_N_LAG = 300         # minimum tačaka za analizu kašnjenja (~3 dana)
