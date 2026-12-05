@@ -1,9 +1,0 @@
-name: dbg
-on: workflow_dispatch
-permissions: {contents: write}
-jobs:
-  d:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install requests beautifulsoup4 && python dbg/zas.py
