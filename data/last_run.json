@@ -1,10 +1,8 @@
 {
- "ts": "2026-12-10T08:15Z",
- "run_at": "2026-12-10T08:15:20.701084+00:00",
- "rows": 51,
- "errors": [
-  "gaga: 0 proizvoda"
- ],
+ "ts": "2026-12-10T08:30Z",
+ "run_at": "2026-12-10T08:30:20.673702+00:00",
+ "rows": 59,
+ "errors": [],
  "spot_src": [
   "swissquote",
   "swissquote",
