@@ -1,7 +1,7 @@
 {
- "ts": "2026-12-10T07:45Z",
- "run_at": "2026-12-10T07:45:20.715085+00:00",
- "rows": 52,
+ "ts": "2026-12-10T08:00Z",
+ "run_at": "2026-12-10T08:00:21.011630+00:00",
+ "rows": 51,
  "errors": [
   "gaga: 500 Server Error: Internal Server Error for url: https://www.menjacnicegaga.rs/bs/brzi-cenovnik-zlato-i-srebro"
  ],
