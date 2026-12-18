@@ -3377,3 +3377,62 @@ ts,shop,pid,name,brand,kind,cls,fine_g,sell,buy,in_stock,shop_upd
 2026-12-18T15:30Z,zlataraas,155215,Zlatna poluga od 50g Argor Heraeus,argor,bar,argor:bar-50g,50.0,664251,645000,1,
 2026-12-18T15:30Z,zlataraas,155216,Zlatna poluga od 100g Argor Heraeus,argor,bar,argor:bar-100g,100.0,1325218,1290000,1,
 2026-12-18T15:30Z,zlataraas,190422,Zlatna poluga 100g Valcambi,valcambi,bar,valcambi:bar-100g,100.0,1329022,1290000,1,
+2026-12-18T15:45Z,tavex,Zlatna poluga 5g Valcambi,Zlatna poluga 5g Valcambi,valcambi,bar,valcambi:bar-5g,5.0,70396,66894,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,Zlatna poluga 2.5g Valcambi,Zlatna poluga 2.5g Valcambi,valcambi,bar,valcambi:bar-2.5g,2.5,36941,33707,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,"12 komada 2,5 grama zlatna poluga Valcambi Suisse","12 komada 2,5 grama zlatna poluga Valcambi Suisse",valcambi,pack,valcambi:pack-12x2.5g,30.0,443294,419177,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,Zlatna poluga 1kg Valcambi,Zlatna poluga 1kg Valcambi,valcambi,bar,valcambi:bar-1000g,1000.0,13280147,,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,100 grama zlatna poluga Valcambi Suisse,100 grama zlatna poluga Valcambi Suisse,valcambi,bar,valcambi:bar-100g,100.0,1343485,1299243,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,50 grama zlatna poluga Valcambi Suisse,50 grama zlatna poluga Valcambi Suisse,valcambi,bar,valcambi:bar-50g,50.0,674323,650268,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,50 grama zlatna poluga Argor-Heraeus,50 grama zlatna poluga Argor-Heraeus,argor,bar,argor:bar-50g,50.0,674323,650268,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,1 oz (31.10g) zlatna poluga Valcambi Suisse,1 oz (31.10g) zlatna poluga Valcambi Suisse,valcambi,bar,valcambi:bar-1oz,31.103477,421881,404912,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,Zlatna poluga 20g Valcambi,Zlatna poluga 20g Valcambi,valcambi,bar,valcambi:bar-20g,20.0,272821,261394,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,20 grama zlatna poluga Argor-Heraeus,20 grama zlatna poluga Argor-Heraeus,argor,bar,argor:bar-20g,20.0,272821,261394,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,Zlatna poluga 10g Valcambi,Zlatna poluga 10g Valcambi,valcambi,bar,valcambi:bar-10g,10.0,137186,131086,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,10 grama zlatna poluga Argor-Heraeus,10 grama zlatna poluga Argor-Heraeus,argor,bar,argor:bar-10g,10.0,137186,131086,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,5 grama zlatna poluga Argor-Heraeus,5 grama zlatna poluga Argor-Heraeus,argor,bar,argor:bar-5g,5.0,70396,66894,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,1 gram zlatna poluga Valcambi Suisse,1 gram zlatna poluga Valcambi Suisse,valcambi,bar,valcambi:bar-1g,1.0,16116,14371,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,100 x 1 gram zlatna poluga Valcambi Suisse CombiBar,100 x 1 gram zlatna poluga Valcambi Suisse CombiBar,valcambi,pack,valcambi:pack-100x1g,100.0,1353803,1305692,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,50 x 1 gram zlatna poluga Valcambi Suisse CombiBar,50 x 1 gram zlatna poluga Valcambi Suisse CombiBar,valcambi,pack,valcambi:pack-50x1g,50.0,702688,657357,1,pre 10 minuta
+2026-12-18T15:45Z,tavex,20 x 1 gram zlatna poluga Valcambi Suisse CombiBar,20 x 1 gram zlatna poluga Valcambi Suisse CombiBar,valcambi,pack,valcambi:pack-20x1g,20.0,282104,266807,1,pre 10 minuta
+2026-12-18T15:45Z,gaga,Argor Heraeus poluga 1 g,Argor Heraeus poluga 1 g,argor,bar,argor:bar-1g,1.0,16063,12891,1,
+2026-12-18T15:45Z,gaga,Argor Heraeus poluga 2 g,Argor Heraeus poluga 2 g,argor,bar,argor:bar-2g,2.0,29787,25781,1,
+2026-12-18T15:45Z,gaga,Argor Heraeus poluga 5 g,Argor Heraeus poluga 5 g,argor,bar,argor:bar-5g,5.0,69918,64453,1,
+2026-12-18T15:45Z,gaga,Argor Heraeus poluga 10 g,Argor Heraeus poluga 10 g,argor,bar,argor:bar-10g,10.0,135749,128906,1,
+2026-12-18T15:45Z,gaga,Argor Heraeus poluga 20 g,Argor Heraeus poluga 20 g,argor,bar,argor:bar-20g,20.0,267471,257812,1,
+2026-12-18T15:45Z,gaga,Argor Heraeus poluga 1 unca,Argor Heraeus poluga 1 unca,argor,bar,argor:bar-1oz,31.103477,418023,400942,1,
+2026-12-18T15:45Z,gaga,Argor Heraeus poluga 50 g,Argor Heraeus poluga 50 g,argor,bar,argor:bar-50g,50.0,663987,644529,1,
+2026-12-18T15:45Z,gaga,Argor Heraeus poluga 100 g,Argor Heraeus poluga 100 g,argor,bar,argor:bar-100g,100.0,1324328,1289058,1,
+2026-12-18T15:45Z,goldenspace,14624,Zlatna poluga Valcambi 1000 g,valcambi,bar,valcambi:bar-1000g,1000.0,13295191,12630431,0,
+2026-12-18T15:45Z,goldenspace,14620,Zlatna poluga Valcambi 500 g,valcambi,bar,valcambi:bar-500g,500.0,6650629,6318098,0,
+2026-12-18T15:45Z,goldenspace,14616,Zlatna poluga Valcambi 250 g,valcambi,bar,valcambi:bar-250g,250.0,3325314,3159048,0,
+2026-12-18T15:45Z,goldenspace,14613,Zlatna pločica Valcambi 100 g,valcambi,bar,valcambi:bar-100g,100.0,1342795,1275655,0,
+2026-12-18T15:45Z,goldenspace,14612,Zlatna pločica Valcambi 50 g,valcambi,bar,valcambi:bar-50g,50.0,678595,644665,0,
+2026-12-18T15:45Z,goldenspace,14611,"Zlatna pločica Valcambi 1 oz (31,1 g)",valcambi,bar,valcambi:bar-1oz,31.103477,424366,403148,0,
+2026-12-18T15:45Z,goldenspace,14609,Zlatna pločica Valcambi 20 g,valcambi,bar,valcambi:bar-20g,20.0,274210,260500,0,
+2026-12-18T15:45Z,goldenspace,14606,Zlatna pločica Valcambi 10 g,valcambi,bar,valcambi:bar-10g,10.0,138682,131748,0,
+2026-12-18T15:45Z,goldenspace,14605,Zlatna pločica Valcambi 5 g,valcambi,bar,valcambi:bar-5g,5.0,71480,67906,0,
+2026-12-18T15:45Z,goldenspace,14603,"Zlatna pločica Valcambi 2,5 g",valcambi,bar,valcambi:bar-2.5g,2.5,38255,36342,0,
+2026-12-18T15:45Z,goldenspace,14578,Zlatna pločica Valcambi 1 g,valcambi,bar,valcambi:bar-1g,1.0,15857,15064,0,
+2026-12-18T15:45Z,goldenspace,6238,Zlatna pločica Argor-Heraeus 100 g,argor,bar,argor:bar-100g,100.0,1342795,1275655,1,
+2026-12-18T15:45Z,goldenspace,6235,Zlatna pločica Argor-Heraeus 50 g,argor,bar,argor:bar-50g,50.0,678595,644665,1,
+2026-12-18T15:45Z,goldenspace,6232,"Zlatna pločica Argor-Heraeus 1 oz (31,1 g)",argor,bar,argor:bar-1oz,31.103477,424366,403148,1,
+2026-12-18T15:45Z,goldenspace,6229,Zlatna pločica Argor-Heraeus 20 g,argor,bar,argor:bar-20g,20.0,274210,260500,1,
+2026-12-18T15:45Z,goldenspace,6226,Zlatna pločica Argor-Heraeus 10 g,argor,bar,argor:bar-10g,10.0,138682,131748,1,
+2026-12-18T15:45Z,goldenspace,6223,Zlatna pločica Argor-Heraeus 5 g,argor,bar,argor:bar-5g,5.0,71480,67906,1,
+2026-12-18T15:45Z,goldenspace,12802,Zlatna pločica Argor-Heraeus 2 g,argor,bar,argor:bar-2g,2.0,31240,29678,1,
+2026-12-18T15:45Z,goldenspace,12799,Zlatna pločica Argor-Heraeus 1 g,argor,bar,argor:bar-1g,1.0,15857,15064,1,
+2026-12-18T15:45Z,zlataraas,157757,Zlatna poluga od 1g Argor Heraeus,argor,bar,argor:bar-1g,1.0,16127,12890,1,
+2026-12-18T15:45Z,zlataraas,136479,Zlatna poluga 1g Valcambi,valcambi,bar,valcambi:bar-1g,1.0,16277,12890,0,
+2026-12-18T15:45Z,zlataraas,155206,Zlatna poluga od 2g Argor Heraeus,argor,bar,argor:bar-2g,2.0,29891,25780,1,
+2026-12-18T15:45Z,zlataraas,155211,Zlatna poluga od 5g Argor Heraeus,argor,bar,argor:bar-5g,5.0,69988,64450,1,
+2026-12-18T15:45Z,zlataraas,136478,Zlatna poluga 5g Valcambi,valcambi,bar,valcambi:bar-5g,5.0,69898,64450,1,
+2026-12-18T15:45Z,zlataraas,136480,Zlatna poluga 10g Valcambi,valcambi,bar,valcambi:bar-10g,10.0,136665,128900,0,
+2026-12-18T15:45Z,zlataraas,155212,Zlatna poluga od 10g Argor Heraeus,argor,bar,argor:bar-10g,10.0,135933,128900,1,
+2026-12-18T15:45Z,zlataraas,155214,Zlatna poluga od 20g Argor Heraeus,argor,bar,argor:bar-20g,20.0,267364,257800,1,
+2026-12-18T15:45Z,zlataraas,136481,Zlatna poluga 20g Valcambi,valcambi,bar,valcambi:bar-20g,20.0,268145,257800,0,
+2026-12-18T15:45Z,zlataraas,136482,"Zlatna poluga od unce, mase 31,1g, 1oz Valcambi",valcambi,bar,valcambi:bar-1oz,31.103477,417092,400879,1,
+2026-12-18T15:45Z,zlataraas,155213,Zlatna poluga od 31.1g Argor Heraeus zlatna unca,argor,bar,argor:bar-1oz,31.103477,417695,400879,1,
+2026-12-18T15:45Z,zlataraas,190418,Zlatna poluga 50g Valcambi,valcambi,bar,valcambi:bar-50g,50.0,668940,644500,0,
+2026-12-18T15:45Z,zlataraas,155215,Zlatna poluga od 50g Argor Heraeus,argor,bar,argor:bar-50g,50.0,663446,644500,1,
+2026-12-18T15:45Z,zlataraas,155216,Zlatna poluga od 100g Argor Heraeus,argor,bar,argor:bar-100g,100.0,1323612,1289000,1,
+2026-12-18T15:45Z,zlataraas,190422,Zlatna poluga 100g Valcambi,valcambi,bar,valcambi:bar-100g,100.0,1327415,1289000,1,
