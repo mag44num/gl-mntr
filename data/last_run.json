@@ -1,10 +1,8 @@
 {
  "ts": "2026-12-22T20:00Z",
- "run_at": "2026-12-22T20:00:20.838690+00:00",
- "rows": 41,
- "errors": [
-  "goldenspace: 0 proizvoda"
- ],
+ "run_at": "2026-12-22T20:01:10.315702+00:00",
+ "rows": 60,
+ "errors": [],
  "spot_src": [
   "swissquote",
   "swissquote",
