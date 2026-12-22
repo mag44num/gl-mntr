@@ -1,138 +1,138 @@
 {
- "updated": 1797894925.9582968,
+ "updated": 1797982227.0729496,
  "cards": {
   "12799": {
    "name": "Zlatna pločica Argor-Heraeus 1 g",
    "g": 1.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 15773
+   "s": 15700
   },
   "12802": {
    "name": "Zlatna pločica Argor-Heraeus 2 g",
    "g": 2.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 31072
+   "s": 30929
   },
   "6223": {
    "name": "Zlatna pločica Argor-Heraeus 5 g",
    "g": 5.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 71093
+   "s": 70761
   },
   "6226": {
    "name": "Zlatna pločica Argor-Heraeus 10 g",
    "g": 10.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 137931
+   "s": 137284
   },
   "6229": {
    "name": "Zlatna pločica Argor-Heraeus 20 g",
    "g": 20.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 272722
+   "s": 271440
   },
   "6232": {
    "name": "Zlatna pločica Argor-Heraeus 1 oz (31,1 g)",
    "g": 31.1,
    "kind": "bar",
    "of": 0.95,
-   "s": 422061
+   "s": 420078
   },
   "6235": {
    "name": "Zlatna pločica Argor-Heraeus 50 g",
    "g": 50.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 674908
+   "s": 671734
   },
   "6238": {
    "name": "Zlatna pločica Argor-Heraeus 100 g",
    "g": 100.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 1335491
+   "s": 1329204
   },
   "14578": {
    "name": "Zlatna pločica Valcambi 1 g",
    "g": 1.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 15773
+   "s": 15700
   },
   "14603": {
    "name": "Zlatna pločica Valcambi 2,5 g",
    "g": 2.5,
    "kind": "bar",
    "of": 0.95,
-   "s": 38050
+   "s": 37873
   },
   "14605": {
    "name": "Zlatna pločica Valcambi 5 g",
    "g": 5.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 71093
+   "s": 70761
   },
   "14606": {
    "name": "Zlatna pločica Valcambi 10 g",
    "g": 10.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 137931
+   "s": 137284
   },
   "14609": {
    "name": "Zlatna pločica Valcambi 20 g",
    "g": 20.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 272722
+   "s": 271440
   },
   "14611": {
    "name": "Zlatna pločica Valcambi 1 oz (31,1 g)",
    "g": 31.1,
    "kind": "bar",
    "of": 0.95,
-   "s": 422061
+   "s": 420078
   },
   "14612": {
    "name": "Zlatna pločica Valcambi 50 g",
    "g": 50.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 674908
+   "s": 671734
   },
   "14613": {
    "name": "Zlatna pločica Valcambi 100 g",
    "g": 100.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 1335491
+   "s": 1329204
   },
   "14616": {
    "name": "Zlatna poluga Valcambi 250 g",
    "g": 250.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 3307230
+   "s": 3291665
   },
   "14620": {
    "name": "Zlatna poluga Valcambi 500 g",
    "g": 500.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 6614461
+   "s": 6583329
   },
   "14624": {
    "name": "Zlatna poluga Valcambi 1000 g",
    "g": 1000.0,
    "kind": "bar",
    "of": 0.95,
-   "s": 13222856
+   "s": 13160592
   }
  }
 }
